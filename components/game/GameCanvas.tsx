@@ -158,6 +158,17 @@ export default function GameCanvas() {
           fetch("/api/ships"),
         ]);
 
+        // A dead DB makes these routes return 500 with a JSON error body.
+        // json() would parse that fine and yield EMPTY arrays — an ocean with
+        // no islands and no enemies, and "Sail to Island" with no target.
+        // Treat any non-OK response as a total failure so the fallback
+        // islands below actually load.
+        if (!islandsRes.ok || !enemiesRes.ok || !shipsRes.ok) {
+          throw new Error(
+            `API unavailable: islands=${islandsRes.status} enemies=${enemiesRes.status} ships=${shipsRes.status}`
+          );
+        }
+
         const islandsJson: { islands: IslandData[] } = await islandsRes.json();
         const enemiesJson: { enemies: EnemyData[] } = await enemiesRes.json();
         const shipsJson: { ships: ShipData[] } = await shipsRes.json();
