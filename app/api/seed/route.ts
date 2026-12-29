@@ -219,7 +219,7 @@ export async function POST(req: NextRequest) {
     console.error("Seed error:", err);
     // Return the real error text so admins can diagnose without digging
     // through Vercel function logs. Common causes:
-    //   - tables don't exist yet ("no such table: Ship") → run /api/migrate
+    //   - tables don't exist yet ("no such table: Ship") → apply prisma/migrations
     //   - Prisma client is out of sync with the DB schema (missing column)
     return NextResponse.json(
       { error: `Seed failed: ${err instanceof Error ? err.message : String(err)}` },

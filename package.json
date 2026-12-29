@@ -10,8 +10,7 @@
     "compress-models": "node scripts/compress-models.mjs"
   },
   "dependencies": {
-    "@libsql/client": "^0.17.4",
-    "@prisma/adapter-libsql": "^7.8.0",
+    "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.8.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/multer": "^2.2.0",

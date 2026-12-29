@@ -46,7 +46,7 @@ The game world spans 2000×2000 units. Islands are placed in the north (negative
 
 - **Next.js 16** (App Router, TypeScript)
 - **Three.js** — custom GLSL shaders for water, WebGL rendering
-- **Prisma 7** via `@prisma/adapter-libsql` — SQLite for dev, Turso for prod
+- **Prisma 7** via `@prisma/adapter-pg` — Postgres (Neon)
 - **Tailwind CSS v4**
 - **JWT authentication** via `jose`
 - **File upload** — [Vercel Blob](https://vercel.com/docs/vercel-blob) (set `BLOB_READ_WRITE_TOKEN`)
@@ -90,10 +90,9 @@ Deployed on Vercel. Required environment variables:
 
 | Variable | Purpose |
 |----------|---------|
-| `DATABASE_URL` | Turso/libSQL URL (e.g. `libsql://your-db.turso.io`) |
-| `TURSO_AUTH_TOKEN` | Auth token for the Turso database |
+| `DATABASE_URL` | Neon Postgres connection string |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob token for admin uploads |
 | `NEXTAUTH_SECRET` | Strong random string used to sign admin JWTs |
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | Admin login |
 
-After the first deploy, hit `/api/migrate?secret=<NEXTAUTH_SECRET>` once to create the tables.
+Create the tables once with `npx prisma migrate deploy`.

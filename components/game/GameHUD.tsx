@@ -375,7 +375,7 @@ export default function GameHUD({
 
       {/* ===== ON-ISLAND OVERLAY — giant leave button ===== */}
       {onIsland && (
-        <div className="absolute inset-x-0 bottom-48 z-50 flex flex-col items-center gap-3 pointer-events-none">
+        <div className="absolute inset-x-0 top-24 z-50 flex flex-col items-center gap-3 pointer-events-none">
           <div
             className="pointer-events-auto text-center px-6 py-2 rounded-xl"
             style={{ background: "rgba(0,0,0,0.6)", border: "1px solid #00ffcc44" }}
@@ -609,7 +609,7 @@ function MobileTouchControls({
   nearIsland,
   onIsland,
 }: MobileTouchControlsProps) {
-  const [camMode, setCamMode] = useState(0);
+  const [camMode, setCamMode] = useState(1);
 
   const btnStyle = (color = "#f59e0b"): React.CSSProperties => ({
     background: "rgba(0,0,0,0.65)",
